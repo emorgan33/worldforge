@@ -7,6 +7,8 @@ allowBuilds:
   sharp: false
   unrs-resolver: false
 overrides:
+  "@libsql/isomorphic-ws>ws": "8.23.0"
+  "eslint>cross-spawn": "7.1.1"
   "@prisma/adapter-better-sqlite3>better-sqlite3": "12.11.1"
   "@prisma/config>deepmerge-ts": "8.0.2"
   "@prisma/config>effect": "3.22.1"

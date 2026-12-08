@@ -26,7 +26,10 @@ RUN printf '%s\n' \
     && chmod u-s /usr/bin/mount /usr/bin/umount \
     && apt-get purge -y --auto-remove curl gnupg \
     && rm -rf /var/lib/apt/lists/*
-RUN corepack enable && corepack prepare pnpm@11.29.0 --activate
+# Preload the pinned pnpm platform binary so runtime commands need no download.
+RUN corepack enable \
+    && corepack prepare pnpm@12.27.0 --activate \
+    && test "$(pnpm --version)" = "12.27.0"
 WORKDIR /app
 
 # Install dependencies without lifecycle scripts; Prisma and native builds are
@@ -64,6 +67,8 @@ COPY --from=build /app/public ./public
 COPY --from=build /app/prisma ./prisma
 COPY --from=build /app/resources ./resources
 COPY --from=build /app/package.json ./package.json
+# pnpm 12 reads its own resolution from the lockfile on runtime commands.
+COPY --from=build /app/pnpm-lock.yaml ./pnpm-lock.yaml
 COPY --from=build /app/pnpm-workspace.yaml ./pnpm-workspace.yaml
 COPY --from=build /app/prisma.config.ts ./prisma.config.ts
 COPY --from=build /app/next.config.ts ./next.config.ts
