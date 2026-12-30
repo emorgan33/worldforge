@@ -140,3 +140,8 @@ Debian security `libzstd1` fix for CVE-2026-124851, restoring a passing scan
 gate. It carries the v0.4.13 application changes. Check the v0.4.14 **Release
 Docker image** workflow and its release-note image block before relying on a
 published image version.
+
+[v0.4.15](v0.4.15.md) refreshes pnpm and scoped dependencies, including the
+HTML parser chain, to address the scheduled container scan failure. No schema
+or configuration changes are introduced. Check the GitHub release workflow and
+recorded image digest before relying on a published image version.
